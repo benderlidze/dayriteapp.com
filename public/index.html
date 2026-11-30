@@ -2,61 +2,363 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DayRite: Daily Bible Verse — Verse of the Day App</title>
-<meta name="description" content="DayRite gives you one Bible verse every morning on a tear-off calendar page. Today's verse of the day, a home screen widget and a short note to think about.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DayRite: Daily Bible Verse — Verse of the Day on a Tear-Off Calendar</title>
+<meta name="description" content="DayRite gives you one Bible verse every morning on a tear-off calendar page. Read today's verse of the day, keep it on your home screen and come back tomorrow for the next one.">
 <link rel="canonical" href="https://dayriteapp.com/">
+<meta name="theme-color" content="#FBF1E1">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dayriteapp.com/">
 <meta property="og:title" content="DayRite: Daily Bible Verse">
 <meta property="og:description" content="One Bible verse every morning, on a tear-off calendar page.">
 <meta property="og:image" content="https://dayriteapp.com/assets/logo.png">
 <meta name="apple-itunes-app" content="app-id=6797309661">
 <link rel="icon" href="/assets/logo.png">
+<link rel="apple-touch-icon" href="/assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"MobileApplication","name":"DayRite: Daily Bible Verse","operatingSystem":"iOS","applicationCategory":"LifestyleApplication","url":"https://dayriteapp.com/","installUrl":"https://apps.apple.com/app/id6797309661","publisher":{"@type":"Organization","name":"KMH Apps"}}
+</script>
 <style>
-:root{--bg:#f6f1e7;--paper:#fffdf8;--ink:#2b2520;--muted:#7a6f63;--accent:#b23a2e}
+:root{
+  --cream:#FBF4E8; --peach:#F6D7AE; --sun:#FFD98A;
+  --olive:#66744A; --olive-deep:#4C5636; --brass:#C49A4E;
+  --ink:#3A3226; --ink-soft:#6E604B; --line:rgba(102,116,74,.18);
+  --serif:"Lora",Georgia,"Times New Roman",serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Times New Roman",serif}
-main{max-width:640px;margin:0 auto;padding:32px 16px 64px}
-header{display:flex;align-items:center;gap:12px}
-header img{width:48px;height:48px;border-radius:12px}
-header b{font:600 20px system-ui,sans-serif}
-.page{margin:32px 0;background:var(--paper);border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.08);padding:28px 24px 32px;border-top:14px solid var(--accent);text-align:center}
-.date{font:600 13px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
-.day{font-size:72px;line-height:1;margin:6px 0 18px}
-blockquote{margin:0;font-size:22px;line-height:1.5}
-cite{display:block;margin-top:16px;font:600 15px system-ui,sans-serif;color:var(--muted);font-style:normal}
-.cta{display:inline-block;margin-top:8px;background:#111;color:#fff;text-decoration:none;padding:14px 22px;border-radius:12px;font:600 16px system-ui,sans-serif}
-h1{font-size:28px;line-height:1.25;margin:40px 0 8px}
-p{color:var(--muted)}
-footer{margin-top:48px;font:13px system-ui,sans-serif;color:var(--muted)}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+
+/* ---------- sky + sun ---------- */
+.sky{position:relative;overflow:hidden;
+  background:
+    radial-gradient(1200px 700px at 78% -8%, rgba(255,226,160,.95), rgba(255,226,160,0) 62%),
+    radial-gradient(900px 600px at 10% 10%, rgba(255,240,214,.9), rgba(255,240,214,0) 70%),
+    linear-gradient(180deg,#FFF6E6 0%,#FBEBD3 55%,var(--cream) 100%);}
+.sun{position:absolute;right:-140px;top:-180px;width:620px;height:620px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,#FFF7DC 0 18%,rgba(255,217,138,.85) 32%,rgba(255,200,110,.35) 52%,rgba(255,200,110,0) 70%);
+  filter:blur(2px);animation:breathe 9s ease-in-out infinite}
+.rays{position:absolute;right:-120px;top:-160px;width:1500px;height:1500px;transform-origin:280px 280px;pointer-events:none;opacity:.55;
+  background:repeating-conic-gradient(from 0deg at 280px 280px,rgba(255,232,170,.55) 0deg 5deg,rgba(255,232,170,0) 5deg 17deg);
+  -webkit-mask:radial-gradient(circle at 280px 280px,#000 0,rgba(0,0,0,.6) 300px,transparent 900px);
+          mask:radial-gradient(circle at 280px 280px,#000 0,rgba(0,0,0,.6) 300px,transparent 900px);
+  animation:turn 140s linear infinite}
+.dust{position:absolute;inset:0;pointer-events:none}
+.dust i{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff6d8;box-shadow:0 0 10px 3px rgba(255,226,150,.7);opacity:0;animation:float 14s linear infinite}
+@keyframes breathe{50%{transform:scale(1.06)}}
+@keyframes turn{to{transform:rotate(360deg)}}
+@keyframes float{0%{opacity:0;transform:translate(0,30px)}15%{opacity:.9}85%{opacity:.6}100%{opacity:0;transform:translate(40px,-160px)}}
+
+/* ---------- nav ---------- */
+nav{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:44px;height:44px;border-radius:11px;box-shadow:0 4px 14px rgba(120,90,40,.18)}
+.brand span{font:600 21px var(--serif);letter-spacing:.01em}
+.nav-links{display:flex;align-items:center;gap:26px;font:500 15px var(--sans);color:var(--ink-soft)}
+.nav-links a{text-decoration:none}
+.nav-links a:hover{color:var(--ink)}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;border-radius:999px;font:600 16px var(--sans);transition:transform .2s,box-shadow .2s}
+.btn-dark{background:var(--olive-deep);color:#FFF8EA;padding:15px 26px;box-shadow:0 10px 24px rgba(76,86,54,.28),inset 0 1px 0 rgba(255,255,255,.12)}
+.btn-dark:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(76,86,54,.34)}
+.nav-links .btn-small{padding:10px 18px;font-size:14px;color:#FFF8EA}
+.btn svg{width:18px;height:18px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:36px 0 110px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:600 12.5px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--olive)}
+.eyebrow svg{width:18px;height:18px}
+h1{font:500 clamp(40px,5.6vw,66px)/1.07 var(--serif);letter-spacing:-.015em;margin:18px 0 20px}
+h1 em{font-style:italic;color:var(--olive-deep);background:linear-gradient(transparent 62%,rgba(255,217,138,.75) 62% 92%,transparent 92%)}
+.lead{font-size:19px;color:var(--ink-soft);max-width:30em;margin:0 0 32px}
+.meta{margin-top:18px;font:500 13.5px var(--sans);color:var(--ink-soft);display:flex;flex-wrap:wrap;gap:6px 18px}
+.meta span::before{content:"✦";color:var(--brass);margin-right:7px;font-size:11px}
+
+/* ---------- calendar ---------- */
+.cal-stage{position:relative;justify-self:center;width:min(380px,84vw)}
+.cal-stage::before{content:"";position:absolute;inset:8% -14% -6%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,214,140,.65),rgba(255,214,140,0));filter:blur(10px);z-index:-1}
+.cal{position:relative;aspect-ratio:942/1473;transform:rotate(2deg);transition:transform .5s}
+.cal:hover{transform:rotate(0deg)}
+.cal>img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 26px 36px rgba(110,80,35,.22)) drop-shadow(0 4px 8px rgba(110,80,35,.12))}
+.sheet{position:absolute;left:0;right:0;top:17.25%;bottom:0;border-radius:0 0 4.5% 4.5%/0 0 3% 3%;
+  background:url(/assets/calendar.webp) 0 100%/100% 120.9% no-repeat;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:9% 11% 12%;cursor:pointer;user-select:none;-webkit-user-select:none}
+.sheet .wd{font:500 12px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--olive)}
+.sheet .dn{font:500 clamp(46px,13vw,64px)/1 var(--serif);color:var(--ink);margin:4px 0 2px}
+.sheet .mo{font:500 11.5px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6%}
+.sheet blockquote{margin:0;font:italic 400 clamp(18px,4.9vw,23px)/1.45 var(--serif);color:var(--ink)}
+.sheet .rule{width:46px;height:1px;background:var(--brass);opacity:.7;margin:7% auto 4%}
+.sheet cite{font:500 11.5px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--ink-soft);font-style:normal}
+.sheet.flying{z-index:5;pointer-events:none;transform-origin:8% 0;animation:tear 1s cubic-bezier(.45,.05,.4,1) forwards;box-shadow:0 20px 40px rgba(110,80,35,.2)}
+@keyframes tear{0%{transform:none;opacity:1}25%{transform:rotate(-5deg) translate(-2%,-2%)}100%{transform:rotate(-24deg) translate(-70%,-50%);opacity:0}}
+.hint{margin-top:22px;text-align:center;font:600 11.5px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--ink-soft)}
+.hint b{color:var(--brass);font-weight:600}
+
+/* ---------- sections ---------- */
+section{position:relative;padding:96px 0}
+.kicker{font:600 12.5px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--olive);text-align:center}
+h2{font:500 clamp(30px,4vw,44px)/1.15 var(--serif);text-align:center;margin:12px auto 16px;max-width:18em;letter-spacing:-.01em}
+h2 em{font-style:italic;color:var(--olive-deep)}
+.sub{text-align:center;color:var(--ink-soft);max-width:34em;margin:0 auto 56px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.step{position:relative;background:linear-gradient(180deg,#FFFBF3,#FBF0DE);border:1px solid var(--line);border-radius:24px;padding:34px 30px 32px;box-shadow:0 1px 0 #fff inset,0 18px 40px rgba(150,110,50,.08)}
+.step .ico{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:radial-gradient(circle at 30% 25%,#FFF3D2,#F6D9A3);box-shadow:0 6px 16px rgba(200,150,70,.25);margin-bottom:22px}
+.step .ico svg{width:28px;height:28px;color:var(--olive-deep)}
+.step h3{font:500 23px/1.25 var(--serif);margin:0 0 10px}
+.step p{margin:0;color:var(--ink-soft);font-size:16px}
+.step .num{position:absolute;top:24px;right:28px;font:italic 500 42px var(--serif);color:rgba(196,154,78,.28)}
+
+/* themes */
+.themes{background:linear-gradient(180deg,var(--cream),#F8EBD6 50%,var(--cream))}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:40px}
+.chip{font:500 15px var(--sans);padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:#FFFAF1;color:var(--ink);cursor:pointer;transition:all .2s;text-transform:capitalize}
+.chip:hover{border-color:var(--olive)}
+.chip[aria-pressed=true]{background:var(--olive-deep);border-color:var(--olive-deep);color:#FFF8EA;box-shadow:0 8px 18px rgba(76,86,54,.25)}
+.verse-card{max-width:720px;margin:0 auto;text-align:center;background:linear-gradient(180deg,#FFFCF5,#FAF0DE);border:1px solid var(--line);border-radius:28px;padding:52px 48px 44px;box-shadow:0 24px 60px rgba(150,110,50,.12);position:relative;overflow:hidden}
+.verse-card::before{content:"";position:absolute;width:340px;height:340px;right:-120px;top:-150px;border-radius:50%;background:radial-gradient(circle,rgba(255,217,138,.55),rgba(255,217,138,0) 70%)}
+.verse-card blockquote{position:relative;margin:0;font:italic 400 clamp(22px,3vw,30px)/1.45 var(--serif);transition:opacity .35s}
+.verse-card cite{display:block;margin-top:22px;font:600 12.5px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--ink-soft);font-style:normal}
+.another{position:relative;margin-top:26px;background:none;border:0;font:600 14px var(--sans);color:var(--olive-deep);cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(76,86,54,.35)}
+
+/* faq */
+.faq{max-width:760px;margin:0 auto}
+details{border-bottom:1px solid var(--line);padding:22px 4px}
+summary{cursor:pointer;list-style:none;font:500 20px/1.35 var(--serif);display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 26px/1 var(--sans);color:var(--brass);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:12px 0 0;color:var(--ink-soft)}
+
+/* final cta */
+.final{text-align:center;overflow:hidden;padding:120px 0 130px;
+  background:radial-gradient(700px 420px at 50% 115%,rgba(255,206,120,.9),rgba(255,206,120,0) 70%),linear-gradient(180deg,var(--cream),#FBE6C6)}
+.final .sunrise{position:absolute;left:50%;bottom:-260px;width:520px;height:520px;margin-left:-260px;border-radius:50%;
+  background:radial-gradient(circle,#FFF4D4 0 30%,rgba(255,214,130,.9) 45%,rgba(255,200,110,0) 70%);animation:breathe 9s ease-in-out infinite}
+.final h2,.final .sub,.final .btn{position:relative}
+.final .sub{margin-bottom:34px}
+
+footer{padding:34px 0 44px;background:#FBE6C6;color:var(--ink-soft);font-size:13.5px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:880px){
+  .hero{grid-template-columns:1fr;text-align:center;padding:14px 0 80px;gap:44px}
+  .lead{margin-left:auto;margin-right:auto}
+  .meta{justify-content:center}
+  .nav-links a:not(.btn){display:none}
+  .steps{grid-template-columns:1fr}
+  section{padding:72px 0}
+  .verse-card{padding:40px 24px 34px}
+  .sun{width:420px;height:420px;right:-160px;top:-160px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
-<main>
-<header><img src="/assets/logo.png" alt="DayRite logo"><b>DayRite</b></header>
 
-<div class="page" id="page">
-  <div class="date" id="month">Verse of the day</div>
-  <div class="day" id="day"></div>
-  <blockquote id="text">Be anxious for nothing, but in everything, by prayer and petition, with thanksgiving, present your requests to God.</blockquote>
-  <cite id="ref">Philippians 4:6 (BSB)</cite>
-</div>
+<header class="sky">
+  <div class="rays"></div>
+  <div class="sun"></div>
+  <div class="dust" id="dust"></div>
 
-<a class="cta" href="https://apps.apple.com/app/id6797309661">Get a verse every morning — Download on iPhone</a>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="/"><img src="/assets/logo.png" alt="" width="44" height="44"><span>DayRite</span></a>
+      <div class="nav-links">
+        <a href="#how">How it works</a>
+        <a href="#verses">Verses</a>
+        <a class="btn btn-dark btn-small" href="https://apps.apple.com/app/id6797309661">Get the app</a>
+      </div>
+    </nav>
 
-<h1>One Bible verse a day, on a tear-off calendar page</h1>
-<p>DayRite shows a new verse every morning, like tearing a page off a calendar. Put it on your home screen with the widget, read a short note, and come back tomorrow. No account, no noise.</p>
+    <div class="hero">
+      <div>
+        <div class="eyebrow">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2 6 6M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+          Daily Bible verse
+        </div>
+        <h1>Start every morning <em>in the light.</em></h1>
+        <p class="lead">DayRite gives you one Bible verse a day on a tear-off calendar page. Read it with your morning coffee, keep it on your home screen, and come back tomorrow for the next one.</p>
+        <a class="btn btn-dark" href="https://apps.apple.com/app/id6797309661">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
+          Download on the App Store
+        </a>
+        <div class="meta"><span>One verse a day</span><span>Home screen widget</span><span>Berean Standard Bible</span></div>
+      </div>
 
-<footer>Scripture quotations from the Berean Standard Bible (BSB), public domain. © KMH Apps</footer>
-</main>
+      <div class="cal-stage">
+        <div class="cal" id="cal">
+          <img src="/assets/calendar.webp" alt="DayRite tear-off calendar page" width="942" height="1473">
+          <div class="sheet" id="sheet" role="button" tabindex="0" aria-label="Tear the page to see the next verse">
+            <div class="wd" id="wd">Today</div>
+            <div class="dn" id="dn"></div>
+            <div class="mo" id="mo"></div>
+            <blockquote id="vt">Be anxious for nothing, but in everything, by prayer and petition, with thanksgiving, present your requests to God.</blockquote>
+            <div class="rule"></div>
+            <cite id="vr">Philippians 4:6</cite>
+          </div>
+        </div>
+        <div class="hint" id="hint"><b>↑</b> Tap the page to tear it for tomorrow</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="how">
+  <div class="wrap">
+    <div class="kicker reveal">How it works</div>
+    <h2 class="reveal">A small ritual <em>for your morning</em></h2>
+    <p class="sub reveal">No long reading plans, no noise. Just one verse, chosen for the day, waiting for you when you wake up.</p>
+    <div class="steps">
+      <div class="step reveal">
+        <span class="num">1</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="17" rx="2.5"/><path d="M4 9h16M9 2.5v3M15 2.5v3M8 13.5h8M8 17h5"/></svg></div>
+        <h3>Tear today's page</h3>
+        <p>Every morning a new page with a new verse. Swipe it away like a real calendar, and tomorrow's is underneath.</p>
+      </div>
+      <div class="step reveal">
+        <span class="num">2</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/><path d="M7 17h10"/></svg></div>
+        <h3>Keep it on your home screen</h3>
+        <p>Add the widget and the verse of the day is there every time you pick up your phone.</p>
+      </div>
+      <div class="step reveal">
+        <span class="num">3</span>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4.5-2.6-8-6-8-10a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 11c0 4-3.5 7.4-8 10z"/></svg></div>
+        <h3>Carry it through the day</h3>
+        <p>One short verse is easy to remember. Think about it on the way to work, share it with someone who needs it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="themes" id="verses">
+  <div class="wrap">
+    <div class="kicker reveal">365 verses</div>
+    <h2 class="reveal">A verse for <em>every part of life</em></h2>
+    <p class="sub reveal">Calm for anxious days, hope for hard ones, gratitude for good ones. Pick a theme and read a verse.</p>
+    <div class="chips reveal" id="chips"></div>
+    <div class="verse-card reveal">
+      <blockquote id="tv">The LORD is my shepherd; I shall not want.</blockquote>
+      <cite id="tr">Psalm 23:1</cite>
+      <button class="another" id="another" type="button">Show another verse</button>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="kicker reveal">Questions</div>
+    <h2 class="reveal">Good to know</h2>
+    <div class="faq reveal">
+      <details><summary>What is DayRite?</summary><p>DayRite is an iPhone app that shows one Bible verse each day on a page that looks like a classic tear-off calendar. You read today's verse, tear the page, and a new verse is waiting tomorrow.</p></details>
+      <details><summary>Which Bible translation does DayRite use?</summary><p>Verses come from the Berean Standard Bible (BSB), a modern, readable English translation.</p></details>
+      <details><summary>Can I see the verse of the day without opening the app?</summary><p>Yes. Add the DayRite widget to your home screen and today's verse is always in sight.</p></details>
+      <details><summary>Is DayRite available on Android?</summary><p>DayRite is currently available for iPhone on the App Store.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="sunrise"></div>
+  <div class="wrap">
+    <h2 class="reveal">Tomorrow's page <em>is already waiting.</em></h2>
+    <p class="sub reveal">Begin your day with a verse. It takes less than a minute.</p>
+    <a class="btn btn-dark reveal" href="https://apps.apple.com/app/id6797309661">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
+      Download DayRite for iPhone
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 KMH Apps · DayRite: Daily Bible Verse</span>
+    <span>Scripture quotations from the Berean Standard Bible (BSB), public domain.</span>
+  </div>
+</footer>
+
 <script>
-(async()=>{
-  try{
-    const d=new Date(),mm=String(d.getMonth()+1).padStart(2,'0'),dd=String(d.getDate()).padStart(2,'0');
-    const v=(await (await fetch('/verses.json')).json())[mm+'-'+dd];
-    document.getElementById('month').textContent=d.toLocaleDateString('en-US',{weekday:'long',month:'long'});
-    document.getElementById('day').textContent=d.getDate();
-    if(v){document.getElementById('text').textContent=v.text;document.getElementById('ref').textContent=v.ref+' (BSB)';}
-  }catch(e){}
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const pad = (n) => String(n).padStart(2, '0');
+  let V = {}, offset = 0;
+
+  // sunlight dust
+  const dust = $('dust');
+  for (let i = 0; i < 22; i++) {
+    const d = document.createElement('i');
+    d.style.left = (40 + Math.random() * 60) + '%';
+    d.style.top = (Math.random() * 90) + '%';
+    d.style.animationDelay = (-Math.random() * 14) + 's';
+    d.style.animationDuration = (10 + Math.random() * 10) + 's';
+    const s = 2 + Math.random() * 3; d.style.width = d.style.height = s + 'px';
+    dust.appendChild(d);
+  }
+
+  function fill(day) {
+    const d = new Date(); d.setDate(d.getDate() + day);
+    const v = V[pad(d.getMonth() + 1) + '-' + pad(d.getDate())];
+    $('wd').textContent = day === 0 ? 'Today' : d.toLocaleDateString('en-US', { weekday: 'long' });
+    $('dn').textContent = d.getDate();
+    $('mo').textContent = d.toLocaleDateString('en-US', { month: 'long' });
+    if (v) { $('vt').textContent = v.text; $('vr').textContent = v.ref; }
+  }
+
+  function tear() {
+    const sheet = $('sheet');
+    const fly = sheet.cloneNode(true);
+    fly.removeAttribute('id'); fly.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+    fly.classList.add('flying');
+    $('cal').appendChild(fly);
+    offset++; fill(offset);
+    $('hint').innerHTML = offset < 6 ? '<b>↑</b> Tap again for the next day' : 'That’s a week of verses. <b>Get the app</b> for all 365';
+    setTimeout(() => fly.remove(), 1100);
+  }
+  $('sheet').addEventListener('click', tear);
+  $('sheet').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tear(); } });
+
+  // themes
+  const ORDER = ['calm', 'hope', 'gratitude', 'strength', 'faith', 'prayer', 'grace', 'people', 'work', 'home', 'character'];
+  const LABEL = { people: 'love & people' };
+  let cur = 'calm';
+  function showTheme(t) {
+    cur = t;
+    document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.t === t));
+    const list = Object.values(V).filter(v => v.theme === t);
+    if (!list.length) return;
+    const v = list[Math.floor(Math.random() * list.length)];
+    const q = $('tv'); q.style.opacity = 0;
+    setTimeout(() => { q.textContent = v.text; $('tr').textContent = v.ref; q.style.opacity = 1; }, 250);
+  }
+  ORDER.forEach(t => {
+    const b = document.createElement('button');
+    b.className = 'chip'; b.type = 'button'; b.dataset.t = t; b.textContent = LABEL[t] || t;
+    b.addEventListener('click', () => showTheme(t));
+    $('chips').appendChild(b);
+  });
+  $('another').addEventListener('click', () => showTheme(cur));
+
+  // reveal on scroll
+  const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  fill(0);
+  fetch('/verses.json').then(r => r.json()).then(j => { V = j; fill(0); showTheme('calm'); }).catch(() => {});
 })();
 </script>
 </body>
