@@ -20,5 +20,5 @@ Don't dump thousands of pages at once. Start with ~50–100 strong pages, then d
 - 15–20 main topic pages
 - /verse-of-the-day + archive
 - first 30–50 verse pages (best-known verses: Jeremiah 29:11, Philippians 4:13, Psalm 23, John 3:16…)
-- sitemap.xml, robots.txt, GSC + Bing
+- sitemap.xml, robots.txt, GSC + Bing — DONE 2026-11-30 for GSC: Domain property sc-domain:dayriteapp.com (TXT google-site-verification in Cloudflare DNS — keep it), sitemap submitted (full URL). TODO: "Request indexing" for https://dayriteapp.com/ (quota exceeded on 11-30), add new pages to sitemap.xml, Bing Webmaster (import from GSC)
 - then schedule the remaining verse pages at 10–20/day
