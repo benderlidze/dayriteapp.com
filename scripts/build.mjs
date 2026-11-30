@@ -11,5 +11,5 @@ for (const l of lines) {
   const c = l.split('\t');
   out[c[idx('date')]] = { ref: c[idx('ref')], text: c[idx('text_bsb')], theme: c[idx('branch')] };
 }
-writeFileSync(new URL('../verses.json', import.meta.url), JSON.stringify(out));
+writeFileSync(new URL('../public/verses.json', import.meta.url), JSON.stringify(out));
 console.log('verses:', Object.keys(out).length);
