@@ -136,6 +136,15 @@ h2 em{font-style:italic;color:var(--olive-deep)}
 .step p{margin:0;color:var(--ink-soft);font-size:16px}
 .step .num{position:absolute;top:24px;right:28px;font:italic 500 42px var(--serif);color:rgba(196,154,78,.28)}
 
+/* screenshots */
+.shots{padding-top:40px}
+.gallery{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px max(20px,calc((100vw - 1140px)/2 + 20px)) 34px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.gallery::-webkit-scrollbar{display:none}
+.gallery figure{flex:none;margin:0;width:min(250px,64vw);scroll-snap-align:center;transition:transform .35s}
+.gallery figure:hover{transform:translateY(-6px)}
+.gallery img{width:100%;height:auto;border-radius:26px;box-shadow:0 22px 44px rgba(130,90,35,.2),0 2px 6px rgba(130,90,35,.1)}
+@media (min-width:1360px){.gallery{justify-content:center}}
+
 /* themes */
 .themes{background:linear-gradient(180deg,var(--cream),#F8EBD6 50%,var(--cream))}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:40px}
@@ -218,6 +227,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <a class="brand" href="/"><img src="/assets/logo.png" alt="" width="44" height="44"><span>DayRite</span></a>
       <div class="nav-links">
         <a href="#how">How it works</a>
+        <a href="#app">Screenshots</a>
         <a href="#verses">Verses</a>
         <a class="btn btn-dark btn-small" href="https://apps.apple.com/app/id6797309661">Get the app</a>
       </div>
@@ -297,6 +307,21 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
       <div class="feat reveal"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.7-7 9-4-1.3-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><div><h4>No account, no ads</h4><p>Nothing to sign up for. Nothing in the way of the verse.</p></div></div>
       <div class="feat reveal"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0M12 19h.01M3 3l18 18"/></svg></div><div><h4>Works offline</h4><p>On a plane, in the subway, anywhere. Your verse is always there.</p></div></div>
     </div>
+  </div>
+</section>
+
+<section class="shots" id="app">
+  <div class="wrap">
+    <div class="kicker reveal">Inside the app</div>
+    <h2 class="reveal">Quiet, simple, <em>made of paper</em></h2>
+    <p class="sub reveal">Today's page, the tear, the note on the back and every verse you've kept, all in one calm place.</p>
+  </div>
+  <div class="gallery reveal">
+    <figure><img src="/assets/shots/shot1.webp" width="690" height="1499" loading="lazy" alt="DayRite today's page: a Bible verse a day"></figure>
+    <figure><img src="/assets/shots/shot2.webp" width="690" height="1499" loading="lazy" alt="Turn the page each morning"></figure>
+    <figure><img src="/assets/shots/shot3.webp" width="690" height="1499" loading="lazy" alt="Tear the page and come back tomorrow"></figure>
+    <figure><img src="/assets/shots/shot4.webp" width="690" height="1499" loading="lazy" alt="Monthly history of every verse you've kept"></figure>
+    <figure><img src="/assets/shots/shot5.webp" width="690" height="1499" loading="lazy" alt="Share today's verse"></figure>
   </div>
 </section>
 
