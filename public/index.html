@@ -79,6 +79,11 @@ nav{position:relative;z-index:3;display:flex;align-items:center;justify-content:
 .appstore small{display:block;font:500 11.5px/1 -apple-system,"SF Pro Text",var(--sans);letter-spacing:.01em}
 .appstore b{display:block;font:600 25px/1.05 -apple-system,"SF Pro Display",var(--sans);letter-spacing:-.02em;margin-top:2px}
 .cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:22px 28px}
+.qr{display:inline-flex;align-items:center;gap:16px;margin-top:28px;padding:12px 20px 12px 12px;text-decoration:none;background:rgba(255,252,245,.78);border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 26px rgba(150,110,50,.1)}
+.qr img{width:84px;height:84px;padding:7px;background:#fff;border-radius:12px;box-shadow:inset 0 0 0 1px rgba(58,50,38,.08)}
+.qr span{max-width:15em;font-size:14px;line-height:1.45;color:var(--ink-soft)}
+.qr b{display:block;font:600 15px var(--sans);color:var(--ink);margin-bottom:2px}
+@media (max-width:880px),(hover:none){.qr{display:none}}
 .proof{display:flex;align-items:center;gap:8px}
 .proof>div{text-align:center}
 .proof svg{width:22px;height:46px;color:var(--brass);flex:none}
@@ -260,6 +265,10 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
           </div>
         </div>
         <div class="meta"><span>Free to download</span><span>No account, no ads</span><span>Works offline</span></div>
+        <a class="qr" href="https://apps.apple.com/app/id6797309661">
+          <img src="/assets/qr-appstore.svg" alt="QR code to download DayRite on the App Store" width="84" height="84">
+          <span><b>On a computer?</b>Point your iPhone camera here to get DayRite.</span>
+        </a>
       </div>
 
       <div class="cal-stage">
