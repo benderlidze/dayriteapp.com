@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DayRite: Daily Bible Verse — Verse of the Day App</title>
+<meta name="description" content="DayRite gives you one Bible verse every morning on a tear-off calendar page. Today's verse of the day, a home screen widget and a short note to think about.">
+<link rel="canonical" href="https://dayriteapp.com/">
+<meta property="og:title" content="DayRite: Daily Bible Verse">
+<meta property="og:description" content="One Bible verse every morning, on a tear-off calendar page.">
+<meta property="og:image" content="https://dayriteapp.com/assets/logo.png">
+<meta name="apple-itunes-app" content="app-id=6797309661">
+<link rel="icon" href="/assets/logo.png">
+<style>
+:root{--bg:#f6f1e7;--paper:#fffdf8;--ink:#2b2520;--muted:#7a6f63;--accent:#b23a2e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Georgia,"Times New Roman",serif}
+main{max-width:640px;margin:0 auto;padding:32px 16px 64px}
+header{display:flex;align-items:center;gap:12px}
+header img{width:48px;height:48px;border-radius:12px}
+header b{font:600 20px system-ui,sans-serif}
+.page{margin:32px 0;background:var(--paper);border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.08);padding:28px 24px 32px;border-top:14px solid var(--accent);text-align:center}
+.date{font:600 13px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.day{font-size:72px;line-height:1;margin:6px 0 18px}
+blockquote{margin:0;font-size:22px;line-height:1.5}
+cite{display:block;margin-top:16px;font:600 15px system-ui,sans-serif;color:var(--muted);font-style:normal}
+.cta{display:inline-block;margin-top:8px;background:#111;color:#fff;text-decoration:none;padding:14px 22px;border-radius:12px;font:600 16px system-ui,sans-serif}
+h1{font-size:28px;line-height:1.25;margin:40px 0 8px}
+p{color:var(--muted)}
+footer{margin-top:48px;font:13px system-ui,sans-serif;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<header><img src="/assets/logo.png" alt="DayRite logo"><b>DayRite</b></header>
+
+<div class="page" id="page">
+  <div class="date" id="month">Verse of the day</div>
+  <div class="day" id="day"></div>
+  <blockquote id="text">Be anxious for nothing, but in everything, by prayer and petition, with thanksgiving, present your requests to God.</blockquote>
+  <cite id="ref">Philippians 4:6 (BSB)</cite>
+</div>
+
+<a class="cta" href="https://apps.apple.com/app/id6797309661">Get a verse every morning — Download on iPhone</a>
+
+<h1>One Bible verse a day, on a tear-off calendar page</h1>
+<p>DayRite shows a new verse every morning, like tearing a page off a calendar. Put it on your home screen with the widget, read a short note, and come back tomorrow. No account, no noise.</p>
+
+<footer>Scripture quotations from the Berean Standard Bible (BSB), public domain. © KMH Apps</footer>
+</main>
+<script>
+(async()=>{
+  try{
+    const d=new Date(),mm=String(d.getMonth()+1).padStart(2,'0'),dd=String(d.getDate()).padStart(2,'0');
+    const v=(await (await fetch('/verses.json')).json())[mm+'-'+dd];
+    document.getElementById('month').textContent=d.toLocaleDateString('en-US',{weekday:'long',month:'long'});
+    document.getElementById('day').textContent=d.getDate();
+    if(v){document.getElementById('text').textContent=v.text;document.getElementById('ref').textContent=v.ref+' (BSB)';}
+  }catch(e){}
+})();
+</script>
+</body>
+</html>
